@@ -1,24 +1,36 @@
-import { StyleSheet, Text, View, Image } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
+import CardMovie from "./components/card-movie";
+import SessionTitle from "./components/session-title";
 
 export default function Index() {
+
+  const movies = [{
+    id: 1,
+    title: "Homem Aranha: um novo dia",
+    image: "https://media.themoviedb.org/t/p/w220_and_h330_face/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg",
+    rate: "⭐⭐⭐",
+  },
+  {
+    id: 1,
+    title: "Odisseia",
+    image: "https://media.themoviedb.org/t/p/w220_and_h330_face/muMwJAiMtReEHLKpKMWt2rMkYF7.jpg",
+    rate: "⭐⭐⭐⭐",
+  },
+  ]
+
   return (
     <View style={styles.container}>
+
       <Text style={styles.title}>SENAC Movies</Text>
 
-      <View style={styles.card}>
-        <Image
-          source={{ uri: "https://media.themoviedb.org/t/p/w220_and_h330_face/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg" }}
-          style={styles.imageCard} />
-        <Text numberOfLines={1} style={styles.cardTitle}>Homem Aranha: um novo dia</Text><br />
-        <Text style={styles.rate}>⭐⭐⭐</Text>
+      <SessionTitle>Lançamento</SessionTitle>
+      <View style={styles.cardContainer}>
+        {movies.map(movie => <CardMovie movie={movie}/>)}
       </View>
 
-      <View style={styles.card}>
-        <Image
-          source={{ uri: "https://media.themoviedb.org/t/p/w220_and_h330_face/muMwJAiMtReEHLKpKMWt2rMkYF7.jpg" }}
-          style={styles.imageCard} />
-        <Text numberOfLines={1} style={styles.cardTitle}>Odisséia</Text><br />
-        <Text style={styles.rate}>⭐⭐⭐⭐</Text>
+      <SessionTitle>Drama</SessionTitle>
+      <View style={styles.cardContainer}>
+        {movies.map(movie => <CardMovie movie={movie}/>)}
       </View>
 
     </View>
@@ -31,35 +43,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  card: {
-    width: 120,
-    backgroundColor: "#fff",
-    borderRadius: 8,
-    alignItems: "center",
-    marginTop: 16,
-    textShadowColor: "#000",
-    shadowOpacity: 0.25,
-    shadowRadius: 3,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    }
+  cardContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginTop: 8,
+    flexWrap: "wrap",
   },
   title: {
     fontSize: 24,
     fontWeight: "bold",
     color: '#ff0066',
   },
-  imageCard: {
-    width: 100,
-    height: 150,
-    borderRadius: 8,
-  },
-  rate: {
-    fontSize: 16,
-  },
-  cardTitle: {
-    fontSize: 18,
+  sessionTitle:{
+    fontSize: 20,
     fontWeight: "bold",
   }
 });
